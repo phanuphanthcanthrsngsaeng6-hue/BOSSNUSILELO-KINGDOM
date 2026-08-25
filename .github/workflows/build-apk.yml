@@ -5,6 +5,9 @@ on:
     branches: [ '**' ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,8 +34,13 @@ jobs:
           gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/build.log
           EXIT=${PIPESTATUS[0]}
           if [ $EXIT -ne 0 ]; then
-            echo "::error::===== BUILD FAILED (exit $EXIT) ====="
-            tail -8 /tmp/build.log | sed 's/^/::error::/'
+            echo "===== BUILD FAILED (exit $EXIT) ====="
+            tail -60 /tmp/build.log > build-error.txt
+            git config user.name "build-bot"
+            git config user.email "build@bot.local"
+            git add build-error.txt
+            git commit -m "บันทึก build error [skip ci]" || true
+            git push origin HEAD:${GITHUB_REF_NAME} || true
             exit $EXIT
           fi
           echo "::notice::BUILD OK - APK created"
