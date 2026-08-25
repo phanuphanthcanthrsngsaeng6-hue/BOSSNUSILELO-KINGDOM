@@ -1,0 +1,1 @@
+Status check trigger - ไฟล์นี้ใช้สำหรับตรวจสอบ build status ผ่าน PR
