@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.bossnusilelo.kingdom"
-    android:versionCode="1"
-    android:versionName="1.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="35" />
-
-    <!-- ===== สิทธิ์ทั้งหมด 66 สิทธิ์ ===== -->
+    <!-- ===== สิทธิ์ทั้งหมด ===== -->
     <uses-permission android:name="android.permission.ACCELEROMETER" />
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" />
     <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
@@ -67,10 +62,8 @@
     <uses-permission android:name="com.sec.android.provider.badge.permission.WRITE" />
     <uses-permission android:name="com.sonyericsson.home.permission.BROADCAST_BADGE" />
     <uses-permission android:name="com.sonymobile.home.permission.PROVIDER_INSERT_BADGE" />
-    <uses-permission android:name="com.soter.permission.ACCESS_SOTER_KEYSTORE" />
-    <uses-permission android:name="com.vivo.abe.permission.launcher.notification.num" />
-    <uses-permission android:name="com.vivo.notification.permission.BADGE_ICON" />
-    <uses-permission android:name="com.xiaomi.security.permission.ACCESS_XSOF" />
+    <uses-permission android:name="org.adw.launcher.permission.READ_SETTINGS" />
+    <uses-permission android:name="org.adw.launcher.permission.UPDATE_BADGE_COUNT" />
     <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_READ" />
     <uses-permission android:name="me.everything.badger.permission.BADGE_COUNT_WRITE" />
     <uses-permission android:name="android.permission.READ_PHONE_STATE" />
