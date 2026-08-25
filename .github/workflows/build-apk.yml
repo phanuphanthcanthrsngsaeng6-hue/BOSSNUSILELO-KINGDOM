@@ -17,13 +17,25 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Setup Android SDK (accept licenses)
+        uses: android-actions/setup-android@v3
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: "8.9"
 
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon
+        run: |
+          set +e
+          gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/build.log
+          EXIT=${PIPESTATUS[0]}
+          if [ $EXIT -ne 0 ]; then
+            echo "::error::===== BUILD FAILED (exit $EXIT) ====="
+            tail -8 /tmp/build.log | sed 's/^/::error::/'
+            exit $EXIT
+          fi
+          echo "::notice::BUILD OK - APK created"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
