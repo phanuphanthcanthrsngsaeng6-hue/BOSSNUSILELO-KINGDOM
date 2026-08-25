@@ -1,1 +1,1 @@
-Status check trigger - ไฟล์นี้ใช้สำหรับตรวจสอบ build status ผ่าน PR
+Status check trigger v2 - workflow จะบันทึก error ลง build-error.txt
